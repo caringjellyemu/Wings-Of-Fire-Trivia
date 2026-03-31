@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wings of Fire Trivia</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a00 30%, #2a1000 60%, #0a0a0a 100%);
+    color: #e8d5b0;
+    font-family: 'Lato', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 700px;
+    width: 100%;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    text-align: center;
+    background: linear-gradient(180deg, #ffd700, #ff8c00, #ff4500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #a08060;
+    font-size: 1rem;
+    margin-bottom: 30px;
+    font-style: italic;
+  }
+
+  .card {
+    background: linear-gradient(145deg, #1a1208, #221a0e);
+    border: 1px solid #3a2a15;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 0 40px rgba(255, 100, 0, 0.08), inset 0 1px 0 rgba(255, 200, 100, 0.05);
+  }
+
+  /* Start Screen */
+  #start-screen .card { text-align: center; }
+
+  #start-screen p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    color: #c0a878;
+  }
+
+  .book-selector {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .book-selector label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: #c0a878;
+    margin-bottom: 10px;
+  }
+
+  .book-selector select {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    background: #18120a;
+    color: #d0b888;
+    border: 1px solid #30200e;
+    border-radius: 8px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a08060' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  .book-selector select:focus {
+    outline: none;
+    border-color: #c8600a;
+  }
+
+  .book-selector select option {
+    background: #18120a;
+    color: #d0b888;
+  }
+
+  .book-selector select optgroup {
+    color: #ff8c00;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .question-count-note {
+    font-size: 0.85rem;
+    color: #806848;
+    margin-top: 8px;
+  }
+
+  .legends-toggle {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .legends-toggle input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #c8600a;
+    cursor: pointer;
+  }
+
+  .legends-toggle span {
+    font-size: 0.95rem;
+    color: #c0a878;
+  }
+
+  .btn {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #c8600a, #a04000);
+    color: #ffe8c0;
+    transition: all 0.25s;
+    letter-spacing: 1px;
+  }
+
+  .btn:hover {
+    background: linear-gradient(135deg, #e07010, #c05010);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(200, 96, 10, 0.4);
+  }
+
+  /* Progress */
+  .progress-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .progress-text {
+    font-size: 0.85rem;
+    color: #a08060;
+    white-space: nowrap;
+    min-width: 70px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    background: #1a1208;
+    border-radius: 4px;
+    border: 1px solid #2a1a08;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #c8600a, #ff8c00);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .score-display {
+    font-size: 0.85rem;
+    color: #a08060;
+    text-align: right;
+    min-width: 70px;
+  }
+
+  /* Question */
+  .question-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: #f0dbb8;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 1rem;
+    font-family: 'Lato', sans-serif;
+    background: #18120a;
+    color: #d0b888;
+    border: 1px solid #30200e;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #241a0e;
+    border-color: #c8600a;
+    color: #ffe0b0;
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-btn.correct {
+    background: #0a2a10;
+    border-color: #2a8a30;
+    color: #80e888;
+  }
+
+  .option-btn.wrong {
+    background: #2a0a0a;
+    border-color: #a03030;
+    color: #e88080;
+  }
+
+  .feedback {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  .feedback.correct {
+    display: block;
+    background: rgba(40, 120, 40, 0.15);
+    border: 1px solid #2a6a2a;
+    color: #80d888;
+  }
+
+  .feedback.wrong {
+    display: block;
+    background: rgba(120, 40, 40, 0.15);
+    border: 1px solid #6a2a2a;
+    color: #e8a0a0;
+  }
+
+  .next-btn {
+    margin-top: 18px;
+    display: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #c8600a, #a04000);
+    color: #ffe8c0;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+  }
+
+  .next-btn:hover {
+    background: linear-gradient(135deg, #e07010, #c05010);
+    transform: translateY(-1px);
+  }
+
+  /* Results */
+  #results-screen { display: none; }
+
+  .results-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 8px;
+    background: linear-gradient(180deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .results-score {
+    text-align: center;
+    font-size: 3rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    margin: 16px 0;
+    color: #ffd700;
+  }
+
+  .results-message {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #c0a878;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .results-actions { text-align: center; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Tab Navigation */
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .tab-btn {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 10px 28px;
+    border: 1px solid #3a2a15;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    background: #18120a;
+    color: #806848;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .tab-btn:hover { color: #c0a878; background: #1e160e; }
+
+  .tab-btn.active {
+    background: linear-gradient(145deg, #1a1208, #221a0e);
+    color: #ffd700;
+    border-color: #c8600a;
+  }
+
+  /* Community Screen */
+  #community-screen { display: none; }
+
+  .community-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .community-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    background: linear-gradient(180deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .username-display {
+    font-size: 0.85rem;
+    color: #a08060;
+    cursor: pointer;
+  }
+
+  .username-display:hover { color: #ffd700; }
+
+  .community-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #3a2a15;
+  }
+
+  .community-tab {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 8px 20px;
+    border: none;
+    background: none;
+    color: #806848;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .community-tab:hover { color: #c0a878; }
+  .community-tab.active { color: #ffd700; border-bottom-color: #c8600a; }
+
+  /* Username Modal */
+  .username-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .username-modal.show { display: flex; }
+
+  .username-modal-content {
+    background: linear-gradient(145deg, #1a1208, #221a0e);
+    border: 1px solid #3a2a15;
+    border-radius: 12px;
+    padding: 28px;
+    width: 320px;
+    text-align: center;
+  }
+
+  .username-modal-content h3 {
+    font-family: 'Cinzel', serif;
+    color: #ffd700;
+    margin-bottom: 16px;
+  }
+
+  .username-modal-content input {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    background: #18120a;
+    color: #d0b888;
+    border: 1px solid #30200e;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+
+  .username-modal-content input:focus {
+    outline: none;
+    border-color: #c8600a;
+  }
+
+  /* Post Composer */
+  .post-composer {
+    margin-bottom: 20px;
+  }
+
+  .post-composer textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 12px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    background: #18120a;
+    color: #d0b888;
+    border: 1px solid #30200e;
+    border-radius: 8px;
+    resize: vertical;
+    margin-bottom: 8px;
+  }
+
+  .post-composer textarea:focus { outline: none; border-color: #c8600a; }
+
+  .post-composer .btn { font-size: 0.85rem; padding: 8px 20px; }
+
+  /* Post Feed */
+  .post {
+    background: #18120a;
+    border: 1px solid #30200e;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .post-author {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: #ffd700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mini-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #c8600a;
+  }
+
+  .post-time {
+    font-size: 0.75rem;
+    color: #685838;
+  }
+
+  .post-body {
+    font-size: 0.95rem;
+    color: #c0a878;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .post-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .post-action-btn {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    background: none;
+    border: none;
+    color: #806848;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .post-action-btn:hover { color: #ffd700; background: rgba(255,215,0,0.08); }
+
+  .like-btn.liked { color: #ff4500; }
+
+  /* Comments */
+  .comments-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #2a1a08;
+  }
+
+  .comment {
+    padding: 8px 0;
+    border-bottom: 1px solid #1e160e;
+  }
+
+  .comment:last-child { border-bottom: none; }
+
+  .comment-author {
+    font-size: 0.8rem;
+    color: #c8960a;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .comment-author .mini-avatar {
+    width: 18px;
+    height: 18px;
+  }
+
+  .comment-text {
+    font-size: 0.85rem;
+    color: #a89070;
+    margin-top: 2px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .comment-time {
+    font-size: 0.7rem;
+    color: #584828;
+    margin-top: 2px;
+  }
+
+  .comment-input-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .comment-input-row input {
+    flex: 1;
+    padding: 8px 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    background: #120e06;
+    color: #d0b888;
+    border: 1px solid #2a1a08;
+    border-radius: 6px;
+  }
+
+  .comment-input-row input:focus { outline: none; border-color: #c8600a; }
+
+  .comment-input-row button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, #c8600a, #a04000);
+    color: #ffe8c0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .comment-input-row button:hover {
+    background: linear-gradient(135deg, #e07010, #c05010);
+  }
+
+  /* Chat */
+  .chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 420px;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    background: #120e06;
+    border: 1px solid #2a1a08;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .chat-msg {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .chat-msg-author {
+    color: #c8960a;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .chat-avatar {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+
+  .chat-msg-text {
+    color: #a89070;
+    word-break: break-word;
+  }
+
+  .chat-msg-time {
+    font-size: 0.65rem;
+    color: #484028;
+  }
+
+  .chat-input-row {
+    display: flex;
+    gap: 0;
+  }
+
+  .chat-input-row input {
+    flex: 1;
+    padding: 10px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    background: #18120a;
+    color: #d0b888;
+    border: 1px solid #2a1a08;
+    border-radius: 0 0 0 8px;
+    border-right: none;
+  }
+
+  .chat-input-row input:focus { outline: none; border-color: #c8600a; }
+
+  .chat-input-row button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #c8600a, #a04000);
+    color: #ffe8c0;
+    border: none;
+    border-radius: 0 0 8px 0;
+    cursor: pointer;
+  }
+
+  .chat-input-row button:hover {
+    background: linear-gradient(135deg, #e07010, #c05010);
+  }
+
+  .empty-state {
+    text-align: center;
+    color: #685838;
+    padding: 40px 20px;
+    font-style: italic;
+  }
+
+  .delete-btn {
+    font-size: 0.75rem;
+    color: #684838;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  .delete-btn:hover { color: #e05050; }
+
+  /* Profile Screen */
+  #profile-screen { display: none; }
+
+  .profile-card { text-align: center; }
+
+  .profile-avatar-section {
+    margin-bottom: 24px;
+  }
+
+  .profile-avatar-label {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: #c0a878;
+    margin-bottom: 12px;
+  }
+
+  .profile-canvas-wrapper {
+    position: relative;
+    display: inline-block;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #c8600a;
+    box-shadow: 0 0 20px rgba(200, 96, 10, 0.3);
+  }
+
+  #profile-canvas {
+    display: block;
+    cursor: crosshair;
+    background: #120e06;
+    border-radius: 50%;
+  }
+
+  .drawing-tools {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .color-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #3a2a15;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .color-swatch:hover, .color-swatch.active {
+    border-color: #ffd700;
+    transform: scale(1.15);
+  }
+
+  .brush-size-slider {
+    width: 80px;
+    accent-color: #c8600a;
+  }
+
+  .brush-size-label {
+    font-size: 0.75rem;
+    color: #806848;
+  }
+
+  .drawing-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .drawing-actions button {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    padding: 6px 14px;
+    background: #18120a;
+    color: #a08060;
+    border: 1px solid #3a2a15;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .drawing-actions button:hover {
+    color: #ffd700;
+    border-color: #c8600a;
+  }
+
+  .profile-name-section {
+    margin-top: 24px;
+  }
+
+  .profile-name-section label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: #c0a878;
+    margin-bottom: 10px;
+  }
+
+  .profile-name-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .profile-name-row input {
+    width: 220px;
+    padding: 10px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    background: #18120a;
+    color: #d0b888;
+    border: 1px solid #30200e;
+    border-radius: 8px;
+  }
+
+  .profile-name-row input:focus { outline: none; border-color: #c8600a; }
+
+  .profile-name-row button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #c8600a, #a04000);
+    color: #ffe8c0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .profile-name-row button:hover {
+    background: linear-gradient(135deg, #e07010, #c05010);
+  }
+
+  .profile-saved-msg {
+    color: #4a2;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .profile-saved-msg.show { opacity: 1; }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 2rem; }
+    .card { padding: 20px; }
+    .question-text { font-size: 1.05rem; }
+    .tab-btn { padding: 8px 16px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('trivia')">Trivia</button>
+    <button class="tab-btn" onclick="switchTab('community')">Community</button>
+    <button class="tab-btn" onclick="switchTab('profile')">Profile</button>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="start-screen" class="screen active">
+    <h1>Wings of Fire</h1>
+    <p class="subtitle">Trivia Challenge</p>
+    <div class="card">
+      <p>Test your knowledge of the Wings of Fire series! Questions are filtered to match how far you've read — no spoilers.</p>
+
+      <div class="book-selector">
+        <label for="book-select">I've finished up to...</label>
+        <select id="book-select">
+          <optgroup label="Arc 1: The Dragonet Prophecy">
+            <option value="1">Book 1 — The Dragonet Prophecy</option>
+            <option value="2">Book 2 — The Lost Heir</option>
+            <option value="3">Book 3 — The Hidden Kingdom</option>
+            <option value="4">Book 4 — The Dark Secret</option>
+            <option value="5">Book 5 — The Brightest Night</option>
+          </optgroup>
+          <optgroup label="Arc 2: Jade Mountain Prophecy">
+            <option value="6">Book 6 — Moon Rising</option>
+            <option value="7">Book 7 — Winter Turning</option>
+            <option value="8">Book 8 — Escaping Peril</option>
+            <option value="9">Book 9 — Talons of Power</option>
+            <option value="10">Book 10 — Darkness of Dragons</option>
+          </optgroup>
+          <optgroup label="Arc 3: The Lost Continent">
+            <option value="11">Book 11 — The Lost Continent</option>
+            <option value="12">Book 12 — The Hive Queen</option>
+            <option value="13">Book 13 — The Poison Jungle</option>
+            <option value="14">Book 14 — The Dangerous Gift</option>
+            <option value="15" selected>Book 15 — The Flames of Hope</option>
+          </optgroup>
+        </select>
+        <label class="legends-toggle">
+          <input type="checkbox" id="legends-check" checked>
+          <span>Include Legends books (Darkstalker &amp; Dragonslayer)</span>
+        </label>
+        <div class="question-count-note" id="question-count-note"></div>
+      </div>
+
+      <button class="btn" onclick="startGame()">Begin</button>
+    </div>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quiz-screen" class="screen">
+    <h1>Wings of Fire</h1>
+    <p class="subtitle">Trivia Challenge</p>
+    <div class="card">
+      <div class="progress-bar-container">
+        <span class="progress-text" id="progress-text">1 / 20</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="score-display" id="score-display">Score: 0</span>
+      </div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question</button>
+    </div>
+  </div>
+
+  <!-- Results Screen -->
+  <div id="results-screen" class="screen">
+    <h1>Wings of Fire</h1>
+    <p class="subtitle">Trivia Challenge</p>
+    <div class="card">
+      <div class="results-title">Quest Complete!</div>
+      <div class="results-score" id="final-score"></div>
+      <div class="results-message" id="results-message"></div>
+      <div class="results-actions">
+        <button class="btn" onclick="startGame()">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Screen -->
+  <div id="community-screen" class="screen">
+    <h1>Wings of Fire</h1>
+    <p class="subtitle">Community</p>
+    <div class="card">
+      <div class="community-header">
+        <h2>Dragon's Den</h2>
+        <span class="username-display" id="username-display" onclick="showUsernameModal()" title="Click to change name"></span>
+      </div>
+
+      <div class="community-tabs">
+        <button class="community-tab active" onclick="switchCommunityTab('posts')">Posts</button>
+        <button class="community-tab" onclick="switchCommunityTab('chat')">Chat</button>
+      </div>
+
+      <!-- Posts Tab -->
+      <div id="posts-tab">
+        <div class="post-composer">
+          <textarea id="post-input" placeholder="Share your thoughts about Wings of Fire..."></textarea>
+          <button class="btn" onclick="createPost()">Post</button>
+        </div>
+        <div id="post-feed"></div>
+      </div>
+
+      <!-- Chat Tab -->
+      <div id="chat-tab" style="display:none;">
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
+            <button onclick="sendChat()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Screen -->
+  <div id="profile-screen" class="screen">
+    <h1>Wings of Fire</h1>
+    <p class="subtitle">Your Dragon Profile</p>
+    <div class="card profile-card">
+      <div class="profile-avatar-section">
+        <div class="profile-avatar-label">Draw Your Profile Picture</div>
+        <div class="profile-canvas-wrapper">
+          <canvas id="profile-canvas" width="280" height="280"></canvas>
+        </div>
+        <div class="drawing-tools">
+          <span class="color-swatch active" style="background:#e8d5b0" data-color="#e8d5b0"></span>
+          <span class="color-swatch" style="background:#ffd700" data-color="#ffd700"></span>
+          <span class="color-swatch" style="background:#ff4500" data-color="#ff4500"></span>
+          <span class="color-swatch" style="background:#c8600a" data-color="#c8600a"></span>
+          <span class="color-swatch" style="background:#2a8c4a" data-color="#2a8c4a"></span>
+          <span class="color-swatch" style="background:#3a7bd5" data-color="#3a7bd5"></span>
+          <span class="color-swatch" style="background:#9b59b6" data-color="#9b59b6"></span>
+          <span class="color-swatch" style="background:#120e06" data-color="#120e06"></span>
+          <span class="color-swatch" style="background:#ffffff" data-color="#ffffff"></span>
+          <input type="range" class="brush-size-slider" id="brush-size" min="1" max="20" value="4">
+          <span class="brush-size-label" id="brush-size-label">4px</span>
+        </div>
+        <div class="drawing-actions">
+          <button onclick="undoCanvas()">Undo</button>
+          <button onclick="redoCanvas()">Redo</button>
+          <button onclick="clearCanvas()">Clear</button>
+          <button onclick="saveProfilePicture()">Save Picture</button>
+        </div>
+      </div>
+
+      <div class="profile-name-section">
+        <label>Dragon Name</label>
+        <div class="profile-name-row">
+          <input type="text" id="profile-name-input" placeholder="Enter a dragon name..." maxlength="24">
+          <button onclick="saveProfileName()">Save</button>
+        </div>
+      </div>
+      <div class="profile-saved-msg" id="profile-saved-msg">Saved!</div>
+    </div>
+  </div>
+
+  <!-- Username Modal -->
+  <div class="username-modal" id="username-modal">
+    <div class="username-modal-content">
+      <h3>Choose Your Name</h3>
+      <input type="text" id="username-input" placeholder="Enter a dragon name..." maxlength="24" onkeydown="if(event.key==='Enter')saveUsername()">
+      <br>
+      <button class="btn" onclick="saveUsername()">Save</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// maxBook = the book number you need to have FINISHED to know this (1-15)
+// legends = true means it requires Legends: Darkstalker or Dragonslayer
+const ALL_QUESTIONS = [
+  // ═══ ARC 1: THE DRAGONET PROPHECY ═══
+
+  // Book 1 — The Dragonet Prophecy
+  {
+    question: "Why were the dragonets of destiny raised under a mountain?",
+    options: ["To hide them from Queen Scarlet", "The Talons of Peace were keeping them safe to fulfill the prophecy", "They were being punished", "Morrowseer wanted to train them as soldiers"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "How did the dragonets first escape from under the mountain?",
+    options: ["They dug a tunnel", "Clay broke through a blocked cave river", "Sunny found a hidden door", "Starflight decoded a map"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "What was Glory originally supposed to be replaced by, according to the prophecy?",
+    options: ["A different RainWing", "A SkyWing egg", "A second NightWing", "A SandWing dragonet"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "What happens to Queen Scarlet's face during the arena escape?",
+    options: ["She gets burned by Clay", "Glory hits her with RainWing venom, melting half her face", "Tsunami slashes her with her claws", "Peril accidentally burns her"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "Why is Clay resistant to fire?",
+    options: ["He's part SkyWing", "MudWings born from blood-red eggs are fireproof", "He was enchanted by animus magic", "All MudWings are fireproof"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "What are the names of the five dragonets of destiny?",
+    options: ["Clay, Tsunami, Glory, Starflight, Sunny", "Clay, Tsunami, Glory, Fatespeaker, Sunny", "Clay, Riptide, Glory, Starflight, Sunny", "Clay, Tsunami, Kinkajou, Starflight, Sunny"],
+    correct: 0, maxBook: 1
+  },
+  {
+    question: "Which guardian was the cruelest to the dragonets under the mountain?",
+    options: ["Kestrel", "Dune", "Webs", "Asha"],
+    correct: 0, maxBook: 1
+  },
+  {
+    question: "What is the relationship between Kestrel and Peril?",
+    options: ["Kestrel is Peril's aunt", "Kestrel is Peril's mother", "They are unrelated", "Kestrel trained Peril in the arena"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "What was Burn's creepy hobby?",
+    options: ["Writing poetry", "Collecting stuffed and preserved unusual animals and dragons in a gruesome trophy room", "Painting", "Gardening"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "Where did the dragonets go immediately after escaping the SkyWing arena?",
+    options: ["The Mud Kingdom", "Back under the mountain", "The Kingdom of the Sea", "The Rainforest Kingdom"],
+    correct: 2, maxBook: 1
+  },
+
+  // Book 2 — The Lost Heir
+  {
+    question: "What did Queen Coral do to try to protect her unhatched daughters?",
+    options: ["She hid them in a secret cave", "She strapped each egg to her body and kept them with her at all times", "She assigned a guard dragon to each egg", "She covered them in animus-touched shells"],
+    correct: 1, maxBook: 2
+  },
+  {
+    question: "Who was actually killing Queen Coral's daughters' eggs?",
+    options: ["Shark", "Orca — via an animus-enchanted statue", "Blister's spies", "Whirlpool"],
+    correct: 1, maxBook: 2
+  },
+  {
+    question: "What is the name of Tsunami's little sister, a SeaWing animus?",
+    options: ["Pearl", "Orca", "Anemone", "Lagoon"],
+    correct: 2, maxBook: 2
+  },
+  {
+    question: "What happened to Orca, the SeaWing princess?",
+    options: ["She escaped to Pantala", "She challenged Queen Coral for the throne and was killed, but her animus statue kept destroying eggs", "She became queen", "She joined the Talons of Peace"],
+    correct: 1, maxBook: 2
+  },
+  {
+    question: "Which dragon did Whirlpool want to marry?",
+    options: ["Tsunami", "Coral", "Anemone", "Glory"],
+    correct: 2, maxBook: 2
+  },
+  {
+    question: "What is Riptide's connection to the dragonets' guardians?",
+    options: ["He's Dune's nephew", "He's Webs' son", "He's Kestrel's brother", "He's a Talon of Peace spy"],
+    correct: 1, maxBook: 2
+  },
+  {
+    question: "Which guardian betrayed the Talons of Peace by leaving to get help — and was later hunted for it?",
+    options: ["Kestrel", "Dune", "Webs", "Asha"],
+    correct: 2, maxBook: 2
+  },
+
+  // Book 3 — The Hidden Kingdom
+  {
+    question: "How does Glory become queen of the RainWings?",
+    options: ["She kills their leader in combat", "She wins a series of RainWing contests including venom-aiming and camouflage", "She uses animus magic", "The other RainWings just give up"],
+    correct: 1, maxBook: 3
+  },
+  {
+    question: "What were the NightWings secretly doing to RainWings before Glory discovered their plot?",
+    options: ["Trading with them", "Kidnapping them to study their venom and use them as test subjects", "Training them as spies", "Nothing — they left the RainWings alone"],
+    correct: 1, maxBook: 3
+  },
+  {
+    question: "How do RainWings typically spend their afternoons?",
+    options: ["Training for battle", "Sleeping in the sun (sun time)", "Hunting", "Studying scrolls"],
+    correct: 1, maxBook: 3
+  },
+
+  // Book 4 — The Dark Secret
+  {
+    question: "What shocking truth does Morrowseer reveal about the prophecy?",
+    options: ["It was always about different dragonets", "He made the whole thing up", "It was meant for the next generation", "The prophecy was stolen from scrolls"],
+    correct: 1, maxBook: 4
+  },
+  {
+    question: "What killed Morrowseer?",
+    options: ["Glory's venom", "The NightWing volcano erupting", "A battle with Burn", "Starflight attacked him"],
+    correct: 1, maxBook: 4
+  },
+  {
+    question: "Why did the NightWings pretend to have mind-reading and prophecy powers for centuries?",
+    options: ["They were cursed to lie", "They moved away from the moons to a volcanic island, losing their powers, but kept up the act for status", "Darkstalker ordered them to", "They never had the powers at all"],
+    correct: 1, maxBook: 4
+  },
+  {
+    question: "What happened to Starflight during the NightWing volcano eruption?",
+    options: ["He lost a wing", "He became permanently blind", "He lost his hearing", "He was completely unharmed"],
+    correct: 1, maxBook: 4
+  },
+  {
+    question: "What happens to the NightWings after their volcanic island is destroyed?",
+    options: ["They build a new kingdom in the mountains", "They move into the RainWing rainforest under Glory's rule", "They scatter across Pyrrhia", "They join the IceWings"],
+    correct: 1, maxBook: 4
+  },
+
+  // Book 5 — The Brightest Night
+  {
+    question: "Who becomes SandWing queen after the war ends?",
+    options: ["Sunny", "Blaze", "Thorn", "Blister"],
+    correct: 2, maxBook: 5
+  },
+  {
+    question: "How does Burn actually die?",
+    options: ["In battle with Blister", "A dragonbite viper hidden in a gift package (from Blister) bites and kills her", "Sunny defeats her", "The Eye of Onyx kills her"],
+    correct: 1, maxBook: 5
+  },
+  {
+    question: "What happens to Blister when she grabs the Eye of Onyx?",
+    options: ["She becomes queen", "The Eye of Onyx kills her because she is unworthy", "She drops it", "She gains immense power"],
+    correct: 1, maxBook: 5
+  },
+  {
+    question: "Why is Sunny unusual for a SandWing?",
+    options: ["She's much bigger than normal", "She has no venomous tail barb and is part NightWing", "She can read minds", "She has blue eyes"],
+    correct: 1, maxBook: 5
+  },
+  {
+    question: "Which dragonet was supposed to choose which SandWing sister would be queen?",
+    options: ["Clay", "Sunny", "Starflight", "All five together"],
+    correct: 3, maxBook: 5
+  },
+  {
+    question: "In what order are the first five books' POV characters?",
+    options: ["Tsunami, Clay, Glory, Starflight, Sunny", "Clay, Tsunami, Glory, Starflight, Sunny", "Clay, Glory, Tsunami, Sunny, Starflight", "Starflight, Clay, Tsunami, Glory, Sunny"],
+    correct: 1, maxBook: 5
+  },
+
+  // ═══ ARC 2: JADE MOUNTAIN PROPHECY ═══
+
+  // Book 6 — Moon Rising
+  {
+    question: "What caused the explosion in the history cave at Jade Mountain Academy?",
+    options: ["An accidental fire", "A dragonflame cactus bomb planted by Sora", "Peril lost control of her firescales", "Darkstalker's magic"],
+    correct: 1, maxBook: 6
+  },
+  {
+    question: "Why did Sora try to blow up the history cave?",
+    options: ["She wanted to destroy the school", "She was trying to kill Icicle, who she blamed for her sister Crane's death in the war", "She was mind-controlled by Darkstalker", "She wanted to steal the Obsidian Mirror"],
+    correct: 1, maxBook: 6
+  },
+  {
+    question: "What secret powers does Moonwatcher have?",
+    options: ["Firescales and animus magic", "Mind reading and prophecy — she hatched under two full moons", "Invisibility and camouflage", "Super strength and fireproof scales"],
+    correct: 1, maxBook: 6
+  },
+  {
+    question: "How was Darkstalker originally trapped thousands of years ago?",
+    options: ["Clearsight buried him under a mountain using her bracelet enchanted with eternal sleep", "Fathom killed him", "He was frozen by IceWings", "He trapped himself by accident"],
+    correct: 0, maxBook: 6
+  },
+  {
+    question: "Darkstalker is a hybrid of which two tribes?",
+    options: ["RainWing and NightWing", "NightWing and IceWing", "SandWing and NightWing", "SeaWing and NightWing"],
+    correct: 1, maxBook: 6
+  },
+  {
+    question: "What is Darkstalker's scroll?",
+    options: ["A history book", "An animus-touched scroll that makes anything written on it come true", "A map to hidden treasure", "A list of prophecies"],
+    correct: 1, maxBook: 6
+  },
+
+  // Book 7 — Winter Turning
+  {
+    question: "In 'Winter Turning', why does Winter leave Jade Mountain Academy?",
+    options: ["He's expelled", "He goes to rescue his brother Hailstorm from the SkyWing kingdom", "He's called home by the IceWing queen", "He wants to find Moonwatcher"],
+    correct: 1, maxBook: 7
+  },
+  {
+    question: "What is the love triangle in Arc 2?",
+    options: ["Turtle, Kinkajou, and Anemone", "Moon, Winter, and Qibli", "Peril, Clay, and Tsunami", "Sundew, Blue, and Cricket"],
+    correct: 1, maxBook: 7
+  },
+
+  // Book 8 — Escaping Peril
+  {
+    question: "What does Peril do with Darkstalker's animus-touched scroll in 'Escaping Peril'?",
+    options: ["She hides it", "She gives it to Darkstalker", "She burns it to destroy its power", "She uses it to remove her firescales"],
+    correct: 2, maxBook: 8
+  },
+  {
+    question: "What book is told from a SkyWing's perspective for the first time?",
+    options: ["Book 1: The Dragonet Prophecy", "Book 8: Escaping Peril", "Book 11: The Lost Continent", "Book 14: The Dangerous Gift"],
+    correct: 1, maxBook: 8
+  },
+
+  // Book 9 — Talons of Power
+  {
+    question: "What was Turtle's animus enchantment that he felt most guilty about?",
+    options: ["He made himself invisible", "He accidentally enchanted his sister Anemone's soul to be less good", "He enchanted his brothers to forget him", "He created a weapon that killed another dragon"],
+    correct: 1, maxBook: 9
+  },
+  {
+    question: "What deal does Darkstalker offer the NightWings when he returns?",
+    options: ["He threatens to destroy them", "He gives them powers — like real mind reading and prophecy — that they'd been faking for generations", "He ignores them completely", "He makes them all animus dragons"],
+    correct: 1, maxBook: 9
+  },
+  {
+    question: "What is Fathom's relationship to Darkstalker?",
+    options: ["His father", "His best friend — an ancient SeaWing animus who helped trap him", "His rival NightWing", "His brother"],
+    correct: 1, maxBook: 9
+  },
+
+  // Book 10 — Darkness of Dragons
+  {
+    question: "What does Darkstalker do to the IceWings as revenge for his mother's death?",
+    options: ["He attacks their kingdom directly", "He casts a plague spell that causes IceWings to fall ill and die", "He freezes their ocean", "He enchants their queen"],
+    correct: 1, maxBook: 10
+  },
+  {
+    question: "How does Kinkajou help defeat Darkstalker?",
+    options: ["She fights him in combat", "She uses Darkstalker's own scroll to enchant a strawberry that transforms him into Peacemaker", "She steals his animus power", "She traps him with RainWing venom"],
+    correct: 1, maxBook: 10
+  },
+  {
+    question: "What does Qibli's earring do?",
+    options: ["It lets him fly faster", "It protects him from Darkstalker's spells", "It translates languages", "It gives him firescales"],
+    correct: 1, maxBook: 10
+  },
+  {
+    question: "Who does Moonwatcher ultimately choose?",
+    options: ["Winter", "Qibli", "Neither — she stays single", "Turtle"],
+    correct: 1, maxBook: 10
+  },
+  {
+    question: "What did Darkstalker do to his own father, Arctic?",
+    options: ["Banished him", "Enchanted him to obey, then forced him to disembowel himself in front of a crowd", "Forgave him", "Turned him to stone"],
+    correct: 1, maxBook: 10
+  },
+  {
+    question: "What does Peacemaker (the transformed Darkstalker) love most?",
+    options: ["Reading scrolls", "Strawberries", "Flying at night", "Hunting"],
+    correct: 1, maxBook: 10
+  },
+  {
+    question: "What is Queen Scarlet's fate by the end of Arc 2?",
+    options: ["She retakes her throne", "She is killed by Ruby (who is actually her daughter Tourmaline, freed from an enchantment)", "She escapes to Pantala", "She allies with Darkstalker"],
+    correct: 1, maxBook: 10
+  },
+
+  // ═══ ARC 3: THE LOST CONTINENT ═══
+
+  // Book 11 — The Lost Continent
+  {
+    question: "How does Blue discover he's a flamesilk?",
+    options: ["He reads it in a scroll", "His wrists start glowing and producing fire silk during his Metamorphosis", "Queen Wasp tells him", "Cricket runs a test on him"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What happened to the LeafWings that the other tribes believed?",
+    options: ["They migrated to Pyrrhia", "They were believed to be extinct, wiped out in the Tree Wars", "They went underground", "They turned into trees"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What is the Tree Wars?",
+    options: ["A conflict between SilkWings and LeafWings", "The war where HiveWings burned down most of Pantala's trees to destroy the LeafWings", "A SilkWing rebellion", "A sports tournament between Hives"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What does Queen Wasp look like when the Breath of Evil controls her?",
+    options: ["She glows red", "Her eyes turn white and she moves in unison with all the controlled HiveWings", "She grows larger", "Her scales turn black"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "Where are flamesilk SilkWings kept on Pantala?",
+    options: ["In the Poison Jungle", "Imprisoned in a secret cavern beneath a Hive, forced to produce silk", "In Queen Wasp's palace", "They roam free"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What happens to Luna at the start of 'The Lost Continent'?",
+    options: ["She's captured by Queen Wasp", "She gets her wings during Metamorphosis but is blown out to sea by a storm", "She joins the LeafWings", "She loses her flamesilk"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What unique trait do SilkWing dragonets have before their Metamorphosis?",
+    options: ["They can already spin silk", "They don't have wings yet — only wingbuds", "They can breathe fire", "They're invisible"],
+    correct: 1, maxBook: 11
+  },
+
+  // Book 12 — The Hive Queen
+  {
+    question: "Why does Cricket help Blue even though she's a HiveWing?",
+    options: ["She's a spy for the LeafWings", "She's curious and independent-minded, and she's immune to Queen Wasp's hive mind control", "She wants to overthrow Wasp herself", "She's secretly a SilkWing"],
+    correct: 1, maxBook: 12
+  },
+  {
+    question: "Why is Cricket immune to Queen Wasp's mind control?",
+    options: ["She wears skyfire", "She has animus magic", "It's implied her true father may not be a HiveWing, or she has a rare genetic trait", "She trained herself to resist it"],
+    correct: 2, maxBook: 12
+  },
+
+  // Book 13 — The Poison Jungle
+  {
+    question: "What is Sundew's relationship with Willow?",
+    options: ["They are sisters", "They are romantic partners — a LeafWing and a secretly peaceful LeafWing from a rival group", "Willow is Sundew's mentor", "They are enemies"],
+    correct: 1, maxBook: 13
+  },
+  {
+    question: "What is the 'othermind' that controls Queen Wasp?",
+    options: ["Darkstalker's magic", "The Breath of Evil — an ancient mind-controlling plant", "An ancient animus spell", "A NightWing mind reader"],
+    correct: 1, maxBook: 13
+  },
+
+  // Book 14 — The Dangerous Gift
+  {
+    question: "How do the Pantalan dragons travel to Pyrrhia?",
+    options: ["They swim the ocean", "They use an underground tunnel", "A magical portal built by Turtle and animus magic", "They fly across with help from the wind"],
+    correct: 2, maxBook: 14
+  },
+  {
+    question: "What does Snowfall's ring (the Gift of Vision) show her?",
+    options: ["The future", "The perspectives and memories of other dragons when she touches them", "Hidden treasure", "A map of Pantala"],
+    correct: 1, maxBook: 14
+  },
+  {
+    question: "In 'The Dangerous Gift', what major decision does Queen Snowfall make?",
+    options: ["She declares war on Pantala", "She destroys the IceWing wall and opens her kingdom to help the Pantalan refugees", "She banishes all non-IceWings", "She joins Darkstalker"],
+    correct: 1, maxBook: 14
+  },
+
+  // Book 15 — The Flames of Hope
+  {
+    question: "How is the Breath of Evil / othermind finally destroyed?",
+    options: ["It's burned by flamesilk", "It's frozen by IceWings", "The dragons use a combination of powers; the plant entity is destroyed for good in The Flames of Hope", "Darkstalker's ghost defeats it"],
+    correct: 2, maxBook: 15
+  },
+
+  // ═══ LEGENDS ═══
+  {
+    question: "In 'Legends: Darkstalker', what did Darkstalker enchant to make himself immortal?",
+    options: ["His scroll", "A ring", "Himself — he made it so he couldn't be killed", "A diamond"],
+    correct: 2, maxBook: 10, legends: true
+  },
+  {
+    question: "Why did Arctic (Darkstalker's father) leave the IceWing kingdom?",
+    options: ["He was banished for treason", "He fell in love with Foeslayer, a NightWing, and eloped", "He lost a challenge for the throne", "He wanted to study animus magic"],
+    correct: 1, maxBook: 10, legends: true
+  },
+  {
+    question: "What happened to Foeslayer, Darkstalker's mother?",
+    options: ["She died in the volcano", "She was imprisoned by the IceWings for thousands of years", "She escaped to Pantala", "She became queen of the NightWings"],
+    correct: 1, maxBook: 10, legends: true
+  },
+  {
+    question: "In Legends: Dragonslayer, who are the three human POV characters?",
+    options: ["Rose, Stone, and Ivy", "Wren, Leaf, and Ivy", "Wren, Stone, and Rose", "Ivy, Leaf, and Petal"],
+    correct: 1, maxBook: 5, legends: true
+  },
+  {
+    question: "What is the relationship between the human Wren and the dragon Sky?",
+    options: ["Wren hunts Sky", "They are best friends — Wren raised Sky after finding him as a dragonet", "Sky keeps Wren as a pet", "They've never met"],
+    correct: 1, maxBook: 5, legends: true
+  },
+  {
+    question: "True or false: Sky (Wren's dragon friend from Dragonslayer) is Peril's brother.",
+    options: ["True — he's her twin who was thought to be dead", "False — they're completely unrelated", "True — but they're half-siblings", "False — Sky is a MudWing"],
+    correct: 0, maxBook: 5, legends: true
+  },
+
+  // ═══ TRIBE ABILITIES & GENERAL LORE ═══
+  // (spoiler-safe from book 1 — these are world-building facts)
+  {
+    question: "How many dragon tribes originally exist on Pyrrhia?",
+    options: ["Five", "Seven", "Nine", "Ten"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "Which tribe's breath weapon is frostbreath — cold enough to cause severe damage?",
+    options: ["NightWings", "SeaWings", "IceWings", "SkyWings"],
+    correct: 2, maxBook: 1
+  },
+  {
+    question: "What special survival trait do MudWings born from blood-red eggs have?",
+    options: ["They can read minds", "They are fireproof", "They have extra-tough armor", "They can breathe underwater forever"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "MudWings can hold their breath for up to how long?",
+    options: ["Ten minutes", "Thirty minutes", "An hour", "They can breathe underwater like SeaWings"],
+    correct: 2, maxBook: 1
+  },
+  {
+    question: "What do RainWing scales do that makes them unique?",
+    options: ["They're harder than diamond", "They change color based on the dragon's emotions and can be used for camouflage", "They glow in the dark", "They're venomous to the touch"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "Which tribe has the largest wings relative to body size and are known as the fastest flyers?",
+    options: ["SeaWings", "NightWings", "SkyWings", "SandWings"],
+    correct: 2, maxBook: 1
+  },
+  {
+    question: "What do SandWings have at the end of their tails?",
+    options: ["A club", "A venomous barbed stinger, like a scorpion", "A rattle", "Extra claws"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "NightWings hatched under how many full moons get BOTH mind-reading and prophecy?",
+    options: ["One", "Two", "Three", "It's random"],
+    correct: 2, maxBook: 1
+  },
+  {
+    question: "What do SeaWings use their bioluminescent scales for?",
+    options: ["Attracting prey", "Aquatic — an underwater language of flashing light patterns", "Scaring predators", "Navigation in dark water"],
+    correct: 1, maxBook: 2
+  },
+  {
+    question: "What is an IceWing's most prized social possession?",
+    options: ["Their treasure hoard", "Their ranking in the Circles — higher means more privileges and honor", "Their crown", "Their battle scars"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "What is a MudWing sibling group led by?",
+    options: ["The alpha", "The eldest", "The bigwings — the first hatched", "The strongest"],
+    correct: 2, maxBook: 1
+  },
+  {
+    question: "Who killed Queen Oasis, starting the War of SandWing Succession?",
+    options: ["Another dragon", "A scavenger (human)", "She died of old age", "A natural disaster"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "Which SandWing sister allied with the MudWings and SkyWings?",
+    options: ["Blister", "Blaze", "Burn", "Oasis"],
+    correct: 2, maxBook: 1
+  },
+  {
+    question: "Which SandWing sister allied with the SeaWings?",
+    options: ["Burn", "Blaze", "Blister", "Oasis"],
+    correct: 2, maxBook: 1
+  },
+  {
+    question: "What is animus magic?",
+    options: ["Magic from scrolls", "The innate power to enchant objects with a thought", "RainWing camouflage", "A learned NightWing skill"],
+    correct: 1, maxBook: 2
+  },
+  {
+    question: "What dangerous side-effect is said to come from overusing animus magic?",
+    options: ["Physical weakness", "Loss of soul / becoming evil", "Blindness", "Turning invisible permanently"],
+    correct: 1, maxBook: 2
+  },
+
+  // Lore that requires later books
+  {
+    question: "What does skyfire do?",
+    options: ["Starts fires", "Shields the holder's thoughts from NightWing mind readers", "Grants prophecy powers", "Heals injuries"],
+    correct: 1, maxBook: 6
+  },
+  {
+    question: "What does the Obsidian Mirror show?",
+    options: ["The future", "It lets you spy on any dragon anywhere — like a scrying tool", "Your true self", "Past events"],
+    correct: 1, maxBook: 6
+  },
+  {
+    question: "What is the Eye of Onyx and why is it important?",
+    options: ["A decorative jewel", "An animus-touched treasure that chooses the worthy SandWing queen — it kills unworthy claimants", "A telescope for stargazing", "A healing stone"],
+    correct: 1, maxBook: 5
+  },
+  {
+    question: "What happens if an unworthy dragon tries to wear the Eye of Onyx?",
+    options: ["Nothing", "It turns cold", "It kills them", "It falls off"],
+    correct: 2, maxBook: 5
+  },
+  {
+    question: "What is the Scorpion Den?",
+    options: ["An IceWing fortress", "A lawless trading town in the SandWing Kingdom", "A NightWing library", "A SkyWing prison"],
+    correct: 1, maxBook: 5
+  },
+  {
+    question: "Where is Possibility located?",
+    options: ["On Pantala", "A town on the border between the SandWing and SkyWing kingdoms where different tribes live together", "Under the ocean", "In the Ice Kingdom"],
+    correct: 1, maxBook: 5
+  },
+  {
+    question: "What is the Diamond Spray Delta?",
+    options: ["An IceWing city", "A river delta near the coast where the dragonets hid", "A gemstone mine", "A SeaWing palace"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "What is the Claws of the Clouds Mountains?",
+    options: ["A NightWing fortress", "The mountain range that runs through western Pyrrhia, including Jade Mountain", "An IceWing training ground", "A chain of volcanic islands"],
+    correct: 1, maxBook: 6
+  },
+
+  // Pantala tribe lore (requires Arc 3)
+  {
+    question: "Which tribes live on Pantala?",
+    options: ["MudWings, SkyWings, and IceWings", "HiveWings, SilkWings, and LeafWings", "NightWings and RainWings", "SeaWings and SandWings"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What special ability do SilkWings have?",
+    options: ["Fire breath", "They can spin silk from their wrists", "Mind reading", "Venom fangs"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What is a Metamorphosis in SilkWing culture?",
+    options: ["A name change ceremony", "The transformation where a SilkWing gets their wings", "A battle ritual", "A type of prophecy"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What is flamesilk?",
+    options: ["A type of dragon scale", "Silk that glows and burns like fire, produced by rare SilkWings", "A weapon made by HiveWings", "A volcanic rock"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What is unique about LeafWing powers?",
+    options: ["They can breathe fire", "Some can absorb sunlight for energy and others (called leafspeakers) can control plants", "They can turn invisible", "They have venom"],
+    correct: 1, maxBook: 13
+  },
+  {
+    question: "How do HiveWings differ from other tribes in terms of abilities?",
+    options: ["They all have the same powers", "Individual HiveWings can have different abilities — some have venom, stingers, or paralyzing toxins", "They have no special abilities", "They all breathe fire"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What separates the continents of Pyrrhia and Pantala?",
+    options: ["A mountain range", "A vast ocean", "A magical barrier", "A bottomless canyon"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "How many Hives are there on Pantala?",
+    options: ["Three", "Five", "Nine", "Twelve"],
+    correct: 2, maxBook: 11
+  },
+  {
+    question: "Which continent has NO naturally occurring animus dragons?",
+    options: ["Pyrrhia", "Pantala", "Both have them", "Neither — animus dragons are everywhere"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "Which continent did Clearsight fly to after burying Darkstalker?",
+    options: ["She stayed on Pyrrhia", "Pantala", "A third unknown continent", "She flew into the ocean and was never seen again"],
+    correct: 1, maxBook: 11
+  },
+  {
+    question: "What is the name of the LeafWing queen who wants violent revenge on the HiveWings?",
+    options: ["Queen Sequoia", "Queen Hazel", "Queen Wasp", "Queen Belladonna"],
+    correct: 0, maxBook: 13
+  },
+  {
+    question: "What is Darkstalker's mother's name?",
+    options: ["Clearsight", "Foeslayer", "Whiteout", "Prudence"],
+    correct: 1, maxBook: 6
+  },
+
+  // Meta
+  {
+    question: "How many books are in the main Wings of Fire series (not including Legends or Winglets)?",
+    options: ["10", "12", "15", "20"],
+    correct: 2, maxBook: 1
+  },
+  {
+    question: "Who wrote the Wings of Fire series?",
+    options: ["Rick Riordan", "Tui T. Sutherland", "Erin Hunter", "Brandon Mull"],
+    correct: 1, maxBook: 1
+  },
+  {
+    question: "Which book is told from an IceWing's perspective for the first time?",
+    options: ["Book 6: Moon Rising", "Book 7: Winter Turning", "Book 9: Talons of Power", "Book 14: The Dangerous Gift"],
+    correct: 1, maxBook: 7
+  }
+];
+
+const MAX_QUESTIONS = 20;
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let questionsPerGame = MAX_QUESTIONS;
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (currentTab === 'trivia') {
+    ['start-screen', 'quiz-screen', 'results-screen'].forEach(sid => {
+      document.getElementById(sid).style.display = document.getElementById(sid).classList.contains('active') ? 'block' : 'none';
+    });
+  }
+}
+
+function getFilteredQuestions() {
+  const maxBook = parseInt(document.getElementById('book-select').value);
+  const includeLegends = document.getElementById('legends-check').checked;
+  return ALL_QUESTIONS.filter(q => {
+    if (q.maxBook > maxBook) return false;
+    if (q.legends && !includeLegends) return false;
+    return true;
+  });
+}
+
+function updateQuestionCount() {
+  const filtered = getFilteredQuestions();
+  const count = Math.min(MAX_QUESTIONS, filtered.length);
+  const note = document.getElementById('question-count-note');
+  note.textContent = `${filtered.length} questions available — you'll get ${count} per round`;
+}
+
+document.getElementById('book-select').addEventListener('change', updateQuestionCount);
+document.getElementById('legends-check').addEventListener('change', updateQuestionCount);
+updateQuestionCount();
+
+function startGame() {
+  const filtered = getFilteredQuestions();
+  questionsPerGame = Math.min(MAX_QUESTIONS, filtered.length);
+  if (questionsPerGame === 0) return;
+  currentQuestions = shuffle([...filtered]).slice(0, questionsPerGame);
+  currentIndex = 0;
+  score = 0;
+  showScreen('quiz-screen');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentQuestions[currentIndex];
+  document.getElementById('question-text').textContent = q.question;
+  document.getElementById('progress-text').textContent = `${currentIndex + 1} / ${questionsPerGame}`;
+  document.getElementById('progress-fill').style.width = `${((currentIndex) / questionsPerGame) * 100}%`;
+  document.getElementById('score-display').textContent = `Score: ${score}`;
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('next-btn').style.display = 'none';
+
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectAnswer(i));
+    optionsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(chosen) {
+  const q = currentQuestions[currentIndex];
+  const buttons = document.querySelectorAll('.option-btn');
+  const feedback = document.getElementById('feedback');
+
+  buttons.forEach(b => b.disabled = true);
+  buttons[q.correct].classList.add('correct');
+
+  if (chosen === q.correct) {
+    score++;
+    feedback.className = 'feedback correct';
+    feedback.textContent = 'Correct!';
+  } else {
+    buttons[chosen].classList.add('wrong');
+    feedback.className = 'feedback wrong';
+    feedback.textContent = `Wrong! The answer was: ${q.options[q.correct]}`;
+  }
+
+  document.getElementById('score-display').textContent = `Score: ${score}`;
+  document.getElementById('next-btn').style.display = 'inline-block';
+
+  if (currentIndex === questionsPerGame - 1) {
+    document.getElementById('next-btn').textContent = 'See Results';
+  } else {
+    document.getElementById('next-btn').textContent = 'Next Question';
+  }
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= questionsPerGame) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  const pct = Math.round((score / questionsPerGame) * 100);
+  document.getElementById('final-score').textContent = `${score} / ${questionsPerGame}`;
+
+  let msg;
+  if (pct === 100) msg = "Perfect score! You are a true dragon scholar — Starflight would be proud!";
+  else if (pct >= 80) msg = "Excellent! You know Pyrrhia and Pantala like the back of your talons.";
+  else if (pct >= 60) msg = "Good job! You've clearly read the scrolls, but there's more to discover.";
+  else if (pct >= 40) msg = "Not bad — but you might want to revisit a few of the books!";
+  else msg = "Looks like it's time for a re-read! The moons will guide you.";
+
+  document.getElementById('results-message').textContent = msg;
+  document.getElementById('progress-fill').style.width = '100%';
+  showScreen('results-screen');
+}
+
+// ═══ TAB NAVIGATION ═══
+let currentTab = 'trivia';
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const triviaScreens = ['start-screen', 'quiz-screen', 'results-screen'];
+
+  // Hide everything first
+  triviaScreens.forEach(id => { document.getElementById(id).style.display = 'none'; });
+  document.getElementById('community-screen').style.display = 'none';
+  document.getElementById('community-screen').classList.remove('active');
+  document.getElementById('profile-screen').style.display = 'none';
+  document.getElementById('profile-screen').classList.remove('active');
+
+  if (tab === 'trivia') {
+    const anyActive = triviaScreens.some(id => document.getElementById(id).classList.contains('active'));
+    if (!anyActive) {
+      document.getElementById('start-screen').classList.add('active');
+    }
+    triviaScreens.forEach(id => {
+      const el = document.getElementById(id);
+      el.style.display = el.classList.contains('active') ? 'block' : 'none';
+    });
+  } else if (tab === 'community') {
+    document.getElementById('community-screen').style.display = 'block';
+    document.getElementById('community-screen').classList.add('active');
+    ensureUsername();
+    renderPosts();
+    renderChat();
+  } else if (tab === 'profile') {
+    document.getElementById('profile-screen').style.display = 'block';
+    document.getElementById('profile-screen').classList.add('active');
+    initProfileScreen();
+  }
+}
+
+
+// ═══ COMMUNITY ═══
+
+function getUsername() {
+  return localStorage.getItem('wof_username') || '';
+}
+
+function ensureUsername() {
+  if (!getUsername()) showUsernameModal();
+  updateUsernameDisplay();
+}
+
+function showUsernameModal() {
+  document.getElementById('username-modal').classList.add('show');
+  const inp = document.getElementById('username-input');
+  inp.value = getUsername();
+  inp.focus();
+}
+
+function saveUsername() {
+  const name = document.getElementById('username-input').value.trim();
+  if (!name) return;
+  localStorage.setItem('wof_username', name);
+  document.getElementById('username-modal').classList.remove('show');
+  updateUsernameDisplay();
+}
+
+function updateUsernameDisplay() {
+  const el = document.getElementById('username-display');
+  const name = getUsername();
+  el.textContent = name ? name + ' (change)' : 'Set name';
+}
+
+// Community sub-tabs
+function switchCommunityTab(tab) {
+  document.querySelectorAll('.community-tab').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('posts-tab').style.display = tab === 'posts' ? 'block' : 'none';
+  document.getElementById('chat-tab').style.display = tab === 'chat' ? 'block' : 'none';
+  if (tab === 'chat') scrollChatBottom();
+}
+
+// ═══ POSTS ═══
+
+function getPosts() {
+  try { return JSON.parse(localStorage.getItem('wof_posts') || '[]'); }
+  catch { return []; }
+}
+
+function savePosts(posts) {
+  localStorage.setItem('wof_posts', JSON.stringify(posts));
+}
+
+function createPost() {
+  const text = document.getElementById('post-input').value.trim();
+  if (!text) return;
+  if (!getUsername()) { ensureUsername(); return; }
+
+  const posts = getPosts();
+  posts.unshift({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    author: getUsername(),
+    avatar: localStorage.getItem('wof_profile_pic') || '',
+    text: text,
+    time: Date.now(),
+    likes: [],
+    comments: []
+  });
+  savePosts(posts);
+  document.getElementById('post-input').value = '';
+  renderPosts();
+}
+
+function deletePost(postId) {
+  let posts = getPosts();
+  posts = posts.filter(p => p.id !== postId);
+  savePosts(posts);
+  renderPosts();
+}
+
+function toggleLike(postId) {
+  const posts = getPosts();
+  const post = posts.find(p => p.id === postId);
+  if (!post) return;
+  const name = getUsername();
+  if (!name) { ensureUsername(); return; }
+  const idx = post.likes.indexOf(name);
+  if (idx >= 0) post.likes.splice(idx, 1);
+  else post.likes.push(name);
+  savePosts(posts);
+  renderPosts();
+}
+
+function addComment(postId) {
+  const input = document.getElementById('comment-' + postId);
+  const text = input.value.trim();
+  if (!text) return;
+  if (!getUsername()) { ensureUsername(); return; }
+
+  const posts = getPosts();
+  const post = posts.find(p => p.id === postId);
+  if (!post) return;
+  post.comments.push({
+    author: getUsername(),
+    avatar: localStorage.getItem('wof_profile_pic') || '',
+    text: text,
+    time: Date.now()
+  });
+  savePosts(posts);
+  input.value = '';
+  renderPosts();
+}
+
+function timeAgo(ts) {
+  const diff = Date.now() - ts;
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + 'm ago';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + 'h ago';
+  const days = Math.floor(hrs / 24);
+  return days + 'd ago';
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function renderPosts() {
+  const feed = document.getElementById('post-feed');
+  const posts = getPosts();
+  const username = getUsername();
+
+  if (posts.length === 0) {
+    feed.innerHTML = '<div class="empty-state">No posts yet. Be the first to share!</div>';
+    return;
+  }
+
+  feed.innerHTML = posts.map(p => {
+    const liked = p.likes.includes(username);
+    const isAuthor = p.author === username;
+    const commentsHtml = p.comments.map(c => {
+      const cAvatar = c.avatar ? `<img class="mini-avatar" src="${c.avatar}">` : '';
+      return `<div class="comment">
+        <span class="comment-author">${cAvatar}${escapeHtml(c.author)}</span>
+        <div class="comment-text">${escapeHtml(c.text)}</div>
+        <div class="comment-time">${timeAgo(c.time)}</div>
+      </div>`;
+    }).join('');
+
+    const postAvatar = p.avatar ? `<img class="mini-avatar" src="${p.avatar}">` : '';
+
+    return `<div class="post">
+      <div class="post-meta">
+        <span class="post-author">${postAvatar}${escapeHtml(p.author)}</span>
+        <span>
+          <span class="post-time">${timeAgo(p.time)}</span>
+          ${isAuthor ? `<button class="delete-btn" onclick="deletePost('${p.id}')" title="Delete">x</button>` : ''}
+        </span>
+      </div>
+      <div class="post-body">${escapeHtml(p.text)}</div>
+      <div class="post-actions">
+        <button class="post-action-btn like-btn ${liked ? 'liked' : ''}" onclick="toggleLike('${p.id}')">
+          ${liked ? '&#9829;' : '&#9825;'} ${p.likes.length || ''}
+        </button>
+        <button class="post-action-btn" onclick="document.getElementById('comments-${p.id}').style.display = document.getElementById('comments-${p.id}').style.display === 'none' ? 'block' : 'none'">
+          Comments (${p.comments.length})
+        </button>
+      </div>
+      <div class="comments-section" id="comments-${p.id}" style="display:${p.comments.length > 0 ? 'block' : 'none'}">
+        ${commentsHtml}
+        <div class="comment-input-row">
+          <input type="text" id="comment-${p.id}" placeholder="Write a comment..." onkeydown="if(event.key==='Enter')addComment('${p.id}')">
+          <button onclick="addComment('${p.id}')">Reply</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ CHAT ═══
+
+function getChats() {
+  try { return JSON.parse(localStorage.getItem('wof_chats') || '[]'); }
+  catch { return []; }
+}
+
+function saveChats(chats) {
+  // Keep last 200 messages
+  if (chats.length > 200) chats = chats.slice(-200);
+  localStorage.setItem('wof_chats', JSON.stringify(chats));
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  if (!getUsername()) { ensureUsername(); return; }
+
+  const chats = getChats();
+  chats.push({
+    author: getUsername(),
+    avatar: localStorage.getItem('wof_profile_pic') || '',
+    text: text,
+    time: Date.now()
+  });
+  saveChats(chats);
+  input.value = '';
+  renderChat();
+  scrollChatBottom();
+}
+
+function renderChat() {
+  const container = document.getElementById('chat-messages');
+  const chats = getChats();
+
+  if (chats.length === 0) {
+    container.innerHTML = '<div class="empty-state">No messages yet. Start the conversation!</div>';
+    return;
+  }
+
+  container.innerHTML = chats.map(c => {
+    const chatAvatar = c.avatar ? `<img class="mini-avatar chat-avatar" src="${c.avatar}">` : '';
+    return `<div class="chat-msg">
+      ${chatAvatar}<span class="chat-msg-author">${escapeHtml(c.author)}</span>
+      <span class="chat-msg-time"> ${timeAgo(c.time)}</span>
+      <div class="chat-msg-text">${escapeHtml(c.text)}</div>
+    </div>`;
+  }).join('');
+}
+
+function scrollChatBottom() {
+  const el = document.getElementById('chat-messages');
+  if (el) el.scrollTop = el.scrollHeight;
+}
+
+// ═══ PROFILE ═══
+
+let drawColor = '#e8d5b0';
+let drawSize = 4;
+let isDrawing = false;
+let profileCanvasReady = false;
+let undoStack = [];
+let redoStack = [];
+const MAX_UNDO = 40;
+
+function saveCanvasState() {
+  const canvas = document.getElementById('profile-canvas');
+  undoStack.push(canvas.toDataURL());
+  if (undoStack.length > MAX_UNDO) undoStack.shift();
+  redoStack = [];
+}
+
+function undoCanvas() {
+  if (undoStack.length === 0) return;
+  const canvas = document.getElementById('profile-canvas');
+  const ctx = canvas.getContext('2d');
+  redoStack.push(canvas.toDataURL());
+  const prev = undoStack.pop();
+  const img = new Image();
+  img.onload = function() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+  };
+  img.src = prev;
+}
+
+function redoCanvas() {
+  if (redoStack.length === 0) return;
+  const canvas = document.getElementById('profile-canvas');
+  const ctx = canvas.getContext('2d');
+  undoStack.push(canvas.toDataURL());
+  const next = redoStack.pop();
+  const img = new Image();
+  img.onload = function() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+  };
+  img.src = next;
+}
+
+function initProfileScreen() {
+  document.getElementById('profile-name-input').value = getUsername();
+
+  const canvas = document.getElementById('profile-canvas');
+  const ctx = canvas.getContext('2d');
+  const saved = localStorage.getItem('wof_profile_pic');
+  if (saved) {
+    const img = new Image();
+    img.onload = function() { ctx.drawImage(img, 0, 0); };
+    img.src = saved;
+  } else if (!profileCanvasReady) {
+    ctx.fillStyle = '#120e06';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  if (profileCanvasReady) return;
+  profileCanvasReady = true;
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', draw);
+  document.addEventListener('mouseup', stopDraw);
+  canvas.addEventListener('touchstart', function(e) { e.preventDefault(); startDraw(getTouchPos(e)); });
+  canvas.addEventListener('touchmove', function(e) { e.preventDefault(); draw(getTouchPos(e)); });
+  canvas.addEventListener('touchend', function(e) { e.preventDefault(); stopDraw(); });
+
+  document.querySelectorAll('.color-swatch').forEach(swatch => {
+    swatch.addEventListener('click', function() {
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      this.classList.add('active');
+      drawColor = this.dataset.color;
+    });
+  });
+
+  document.getElementById('brush-size').addEventListener('input', function() {
+    drawSize = parseInt(this.value);
+    document.getElementById('brush-size-label').textContent = drawSize + 'px';
+  });
+}
+
+function getTouchPos(e) {
+  const canvas = document.getElementById('profile-canvas');
+  const rect = canvas.getBoundingClientRect();
+  const touch = e.touches[0];
+  return {
+    offsetX: (touch.clientX - rect.left) * (canvas.width / rect.width),
+    offsetY: (touch.clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+let lastX = 0;
+let lastY = 0;
+
+function startDraw(e) {
+  saveCanvasState();
+  isDrawing = true;
+  lastX = e.offsetX;
+  lastY = e.offsetY;
+  const canvas = document.getElementById('profile-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = drawColor;
+  ctx.beginPath();
+  ctx.arc(lastX, lastY, drawSize / 2, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function draw(e) {
+  if (!isDrawing) return;
+  const canvas = document.getElementById('profile-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.strokeStyle = drawColor;
+  ctx.lineWidth = drawSize;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(lastX, lastY);
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+  lastX = e.offsetX;
+  lastY = e.offsetY;
+}
+
+function stopDraw() {
+  isDrawing = false;
+}
+
+function clearCanvas() {
+  saveCanvasState();
+  const canvas = document.getElementById('profile-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#120e06';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+function saveProfilePicture() {
+  const canvas = document.getElementById('profile-canvas');
+  localStorage.setItem('wof_profile_pic', canvas.toDataURL());
+  showProfileSaved();
+}
+
+function saveProfileName() {
+  const name = document.getElementById('profile-name-input').value.trim();
+  if (!name) return;
+  localStorage.setItem('wof_username', name);
+  updateUsernameDisplay();
+  showProfileSaved();
+}
+
+function showProfileSaved() {
+  const msg = document.getElementById('profile-saved-msg');
+  msg.classList.add('show');
+  setTimeout(() => msg.classList.remove('show'), 1500);
+}
+</script>
+</body>
+</html>
